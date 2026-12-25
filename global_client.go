@@ -2,6 +2,7 @@ package cassandra_locks
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/gocql/gocql"
 	cassandra_storage "github.com/storage-lock/go-cassandra-storage"
@@ -39,6 +40,16 @@ var newCassandraStorage = func(ctx context.Context, options *cassandra_storage.C
 	return cassandra_storage.NewCassandraStorage(ctx, options)
 }
 
+// NewCassandraLockBySessionWithOptions 从已有 Cassandra Session 和锁选项创建分布式锁。
+// options 可为 nil（等价于 CreateLock 的默认选项）。
+func NewCassandraLockBySessionWithOptions(ctx context.Context, session *gocql.Session, keyspace string, options *storage_lock.StorageLockOptions) (*storage_lock.StorageLock, error) {
+	factory, err := GetCassandraLockFactoryBySession(ctx, session, keyspace)
+	if err != nil {
+		return nil, err
+	}
+	return factory.CreateLockWithOptions(options)
+}
+
 func NewCassandraLockBySession(ctx context.Context, session *gocql.Session, keyspace string, lockId string) (*storage_lock.StorageLock, error) {
 	factory, err := GetCassandraLockFactoryBySession(ctx, session, keyspace)
 	if err != nil {
@@ -48,12 +59,15 @@ func NewCassandraLockBySession(ctx context.Context, session *gocql.Session, keys
 }
 
 func GetCassandraLockFactoryBySession(ctx context.Context, session *gocql.Session, keyspace string) (*storage_lock_factory.StorageLockFactory[*gocql.Session], error) {
+	if session == nil {
+		return nil, fmt.Errorf("session can not nil")
+	}
 	return cassandraClientBeanFactory.GetOrInit(ctx, session, func(ctx context.Context) (*storage_lock_factory.StorageLockFactory[*gocql.Session], error) {
 		cm := cassandra_storage.NewCassandraConnectionManagerFromSession(session)
 		options := cassandra_storage.NewCassandraStorageOptions().
 			SetConnectionManager(cm).
 			SetKeyspace(keyspace).
-			SetTimeProvider(&cassandra_storage.LocalTimeProvider{})
+			SetTimeProvider(currentTimeProvider())
 		storage, err := newCassandraStorage(ctx, options)
 		if err != nil {
 			return nil, err

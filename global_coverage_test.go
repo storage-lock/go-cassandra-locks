@@ -110,7 +110,9 @@ func TestGetCassandraLockFactoryBySession(t *testing.T) {
 	defer restore()
 
 	ctx := context.Background()
-	var session *gocql.Session
+	// 构造桩已替换为内存存储，这里只需要一个非 nil 的缓存 key；
+	// nil session 会在入口的守卫处直接报错（见 TestGetCassandraLockFactoryBySession_NilSession）。
+	session := &gocql.Session{}
 
 	factory, err := GetCassandraLockFactoryBySession(ctx, session, "test-ks")
 	assert.Nil(t, err)
@@ -150,5 +152,15 @@ func TestNewCassandraStorage_DefaultPassthrough(t *testing.T) {
 	// 直调默认透传体：空 options 触发 Check 快速失败，不联网。
 	ctx := context.Background()
 	_, err := newCassandraStorage(ctx, &cassandra_storage.CassandraStorageOptions{})
+	assert.NotNil(t, err)
+}
+
+// T4：nil 句柄必须在入口就被拒绝，而不是落进工厂的 map 当缓存 key（会 panic）。
+func TestGetCassandraLockFactoryBySession_NilSession(t *testing.T) {
+	_, err := GetCassandraLockFactoryBySession(context.Background(), nil, "test-ks")
+	assert.NotNil(t, err)
+	_, err = NewCassandraLockBySession(context.Background(), nil, "test-ks", "x")
+	assert.NotNil(t, err)
+	_, err = NewCassandraLockBySessionWithOptions(context.Background(), nil, "test-ks", nil)
 	assert.NotNil(t, err)
 }

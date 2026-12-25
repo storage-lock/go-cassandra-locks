@@ -8,7 +8,7 @@ require (
 	github.com/storage-lock/go-cassandra-storage v0.0.1
 	github.com/storage-lock/go-storage v0.1.1
 	github.com/storage-lock/go-storage-lock v0.3.2
-	github.com/storage-lock/go-storage-lock-factory v0.0.2
+	github.com/storage-lock/go-storage-lock-factory v0.1.0
 	github.com/stretchr/testify v1.11.1
 )
 
