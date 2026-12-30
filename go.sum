@@ -40,12 +40,12 @@ github.com/storage-lock/go-cassandra-storage v0.0.1 h1:CEWRZFXmLyNGLmRzOHg47P828
 github.com/storage-lock/go-cassandra-storage v0.0.1/go.mod h1:EdQd4Gmg/4IRbasCifgIOApLXYJF9wp2oUiOnqQ1yUg=
 github.com/storage-lock/go-events v0.0.5 h1:V8R4wYQ0q7KWZ2cfIdgctMhNY8Uiwgt0a1N3Jsq8Dds=
 github.com/storage-lock/go-events v0.0.5/go.mod h1:eJtZJlcZEKJgDDzuLw+rCrdy3vImJZGQ6gsb55OOcZ4=
-github.com/storage-lock/go-storage v0.1.1 h1:NRput8kY0CnZ0Q/om1rO1nD6WHs6JsV+zGm8tOo0gHM=
-github.com/storage-lock/go-storage v0.1.1/go.mod h1:dadPDy/3aiXNNgGcbqOCZ48Bafo8tHQl3ybhwKZ4I0o=
+github.com/storage-lock/go-storage v0.2.0 h1:PQKolbuJCJ85Kh3BZo0Bvzi50hT9BS7xJ/s/K/uyRAk=
+github.com/storage-lock/go-storage v0.2.0/go.mod h1:dadPDy/3aiXNNgGcbqOCZ48Bafo8tHQl3ybhwKZ4I0o=
 github.com/storage-lock/go-storage-events v0.0.8 h1:LEHEquFf7E+KhM/357w+nXY1/+N0EZeCiZMZhkMNQJI=
 github.com/storage-lock/go-storage-events v0.0.8/go.mod h1:vGFyJHNIrBNAb7bRXHBWBYTWL1m22svGLYwkTc1k3L0=
-github.com/storage-lock/go-storage-lock v0.3.2 h1:KKg1pugEQytAWcon1SfDBBg4c2Glw4GrKX1omGZWpkw=
-github.com/storage-lock/go-storage-lock v0.3.2/go.mod h1:LdZizDx1Jc2zVEkhEDMNbcZ767W3cWvKxwWpqfbh6vo=
+github.com/storage-lock/go-storage-lock v0.3.8 h1:ad6/ZmvWCEAs0UltpdU2oozglDBJyQE/fWdmGncM/5k=
+github.com/storage-lock/go-storage-lock v0.3.8/go.mod h1:LdZizDx1Jc2zVEkhEDMNbcZ767W3cWvKxwWpqfbh6vo=
 github.com/storage-lock/go-storage-lock-factory v0.1.0 h1:AaeKismK+WhF7foDi5pvGQZYn5AO/iDV4MLRTX+gJSk=
 github.com/storage-lock/go-storage-lock-factory v0.1.0/go.mod h1:3Q7q27teeWGWQfcBGBKo8Jo18/bP7k8rWqgfJYfr/AI=
 github.com/storage-lock/go-storage-test-helper v0.0.3 h1:y8B24zJkQaI7uYOW2MTBIHTZXbRpkEG6rS1XMWAttjs=
